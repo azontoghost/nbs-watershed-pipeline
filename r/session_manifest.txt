@@ -1,0 +1,7 @@
+R version 4.5.2 (2025-10-31 ucrt)
+Base/Recommended packages used by r/07_spatial_hierarchy.R, r/08_tradeoff_figures.R, r/plot_fig4.R:
+- base 4.5.2
+- stats 4.5.2
+- utils 4.5.2
+- MASS 7.3-65
+Note: All R MCMC Gibbs samplers and plotting utilities are dependency-free beyond standard base R.

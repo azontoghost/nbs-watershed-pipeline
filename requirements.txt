@@ -1,0 +1,9 @@
+# Pinned Python 3.10 dependencies verified against the active pipeline environment
+numpy==2.2.6
+pandas==2.3.0
+scipy==1.15.3
+geopandas==1.1.1
+shapely==2.1.1
+rasterio==1.4.4
+matplotlib==3.10.3
+requests==2.32.4

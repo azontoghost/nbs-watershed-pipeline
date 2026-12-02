@@ -1,0 +1,58 @@
+# Shared run manifest - Upper Tana River Basin (Kenya)
+# Flat `key: value` YAML only (all keys <= 32 chars for Stata global bridge).
+
+run_id: "upper_tana_kenya_v01"
+random_seed: 20261128
+data_mode: "real_hydro"
+crs_projected: "EPSG:32737"
+hydrobasins_level: 8
+cluster_buffer_km: 5.0
+max_lag_years: 5
+climate_shock_metric: "spei_12"
+tipping_canopy_share_default: 0.45
+first_year: 2005
+last_year: 2023
+survey_first_year: 2010
+
+# --- coupled water-canopy simulator (Stage 03) ---
+sim_kc_base: 0.50
+sim_kc_tree: 0.16
+sim_kc_excess: 1.45
+sim_kc_max: 1.45
+sim_phi0: 0.05
+sim_phi1: 0.80
+sim_phi2: 2.50
+sim_gamma_buf: 0.60
+sim_quickflow_frac: 0.35
+sim_perc_rate: 0.04
+sim_baseflow_k: 0.10
+sim_maturation_mid: 3.5
+sim_maturation_slope: 0.8
+calib_fit_water_balance: true
+calib_tau_grid_min: 0.12
+calib_tau_grid_max: 0.80
+calib_tau_grid_step: 0.025
+calib_gamma_grid: [0.30, 0.45, 0.60, 0.75, 0.90]
+mc_draws: 300
+scenario_years: 10
+
+# --- threshold econometrics (Stage 06) ---
+thr_trim_low: 0.10
+thr_trim_high: 0.90
+thr_grid_points: 41
+
+# --- Bayesian hierarchy (Stage 07) ---
+mcmc_iter: 6000
+mcmc_burn: 2000
+mcmc_chains: 3
+
+# --- portfolio optimisation (Stage 09) ---
+portfolio_increments: [0.10, 0.20, 0.30]
+portfolio_cost_usd_per_ha: 450
+portfolio_budget_levels_musd: [2, 5, 10, 20, 40, 80]
+portfolio_lowflow_cap_pct: [0.0, 0.5, 1.0, 2.0, 100.0]
+portfolio_max_regime_prob: 0.5
+
+# --- executables (override with env vars NBS_STATA / NBS_RSCRIPT) ---
+stata_exe: "C:/Program Files/Stata17/StataMP-64.exe"
+rscript_exe: "C:/Program Files/R/R-4.5.2/bin/Rscript.exe"

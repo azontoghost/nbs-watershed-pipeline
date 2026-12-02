@@ -1,0 +1,61 @@
+name: CI / Replication Pipeline Audit
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.2'
+
+      - name: Install Python Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Validate All Basin & Benchmark Schemas
+        run: |
+          python cli.py validate --config config/run_config.yaml
+          python cli.py validate --config config/nzoia_lake_victoria.yaml
+          python cli.py validate --config config/upper_tana_kenya.yaml
+          python cli.py validate --config config/duero_spain.yaml
+          python cli.py validate --config config/upper_magdalena_colombia.yaml
+
+      - name: Run Stage 00-03 (Digital Twin & Hydrological Simulation)
+        run: |
+          python python/00_synth_world.py
+          python python/01_build_network.py
+          python python/02_extract_forcing.py
+          python python/03_sim_water_tipping.py
+
+      - name: Run Stage 04-06 (Open-Source Econometric Engine)
+        run: |
+          python python/opensource_econometrics.py
+
+      - name: Run Stage 07-08 (R Spatial Hierarchy & Publication Figures)
+        run: |
+          Rscript r/07_spatial_hierarchy.R
+          Rscript r/08_tradeoff_figures.R
+
+      - name: Run Stage 09 (Portfolio Optimization & Interactive Dashboard)
+        run: |
+          python python/09_portfolio_optimization.py
+          Rscript r/plot_fig4.R
+          python python/generate_dashboard.py --from-summary --output _site/index.html
+
+      - name: Verify Estimator Recovery
+        run: |
+          python verify_recovery.py

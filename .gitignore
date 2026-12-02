@@ -1,0 +1,51 @@
+﻿# Code-only public repository policy (keep manuscripts, data, logs, and binaries local)
+manuscript/
+paper/
+docs/
+submission/
+output/
+outputs/
+results/
+data/
+logs/
+_site/
+
+# Excluded document, figure, table, data, log, and binary artifacts
+*.pdf
+*.tex
+*.bib
+*.bbl
+*.blg
+*.aux
+*.out
+*.toc
+*.docx
+*.doc
+*.pptx
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.html
+*.csv
+*.dta
+*.log
+*.zip
+*.gpkg
+*.geojson
+MANUSCRIPT_DRAFT.md
+HYPOTHESES.md
+
+# Secrets and private files
+.env*
+*.pem
+*.key
+*private*
+*confidential*
+*secret*
+
+# Python bytecode
+__pycache__/
+*.pyc
+.pytest_cache/

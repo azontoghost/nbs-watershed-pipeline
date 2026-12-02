@@ -1,0 +1,254 @@
+{
+  "_doc": "Cross-language data contracts. Every handoff file is validated on write (Python) and re-validated by run_pipeline.py after Stata/R stages. CSV is the interchange format because Stata 17 and base R lack native Parquet readers; Python also writes a .parquet mirror when pyarrow is installed. Missing values are empty cells, never -9999.",
+
+  "raw_subbasins": {
+    "path": "data/raw/subbasins.csv", "keys": ["subbasin_id"], "min_rows": 3,
+    "columns": {
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "downstream_id": {"type": "string", "nonempty": true},
+      "region_id": {"type": "string", "nonempty": true},
+      "area_km2": {"type": "float", "min": 0.0001},
+      "mean_slope_deg": {"type": "float", "min": 0, "max": 90},
+      "mean_twi": {"type": "float"},
+      "soil_smax_mm": {"type": "float", "min": 1},
+      "soc_gkg": {"type": "float", "min": 0},
+      "clay_pct": {"type": "float", "min": 0, "max": 100}
+    }
+  },
+  "raw_household_panel": {
+    "path": "data/raw/household_panel.csv", "keys": ["hh_id", "year"], "min_rows": 100,
+    "columns": {
+      "hh_id": {"type": "string", "nonempty": true},
+      "cluster_id": {"type": "string", "nonempty": true},
+      "year": {"type": "int", "min": 1900, "max": 2100},
+      "log_yield_ha": {"type": "float"},
+      "farm_size_ha": {"type": "float", "min": 0.0001},
+      "fert_kg_ha": {"type": "float", "min": 0},
+      "plot_slope_deg": {"type": "float", "min": 0, "max": 90}
+    }
+  },
+
+  "network": {
+    "path": "data/interim/network.csv", "keys": ["subbasin_id"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "downstream_id": {"type": "string", "nonempty": true},
+      "region_id": {"type": "string", "nonempty": true},
+      "topo_order": {"type": "int", "min": 0},
+      "depth": {"type": "int", "min": 0},
+      "n_upstream": {"type": "int", "min": 0},
+      "is_headwater": {"type": "int", "allowed": [0, 1]},
+      "area_km2": {"type": "float", "min": 0.0001},
+      "up_area_km2": {"type": "float", "min": 0.0001},
+      "mean_slope_deg": {"type": "float", "min": 0, "max": 90},
+      "mean_twi": {"type": "float"},
+      "soil_smax_mm": {"type": "float", "min": 1},
+      "soc_gkg": {"type": "float", "min": 0},
+      "clay_pct": {"type": "float", "min": 0, "max": 100}
+    }
+  },
+  "upstream_pairs": {
+    "path": "data/interim/upstream_pairs.csv", "keys": ["subbasin_id", "upstream_id"],
+    "columns": {
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "upstream_id": {"type": "string", "nonempty": true}
+    }
+  },
+  "cluster_year_panel": {
+    "path": "data/interim/cluster_year_panel.csv", "keys": ["cluster_id", "year"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "cluster_id": {"type": "string", "nonempty": true},
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "year": {"type": "int", "min": 1900, "max": 2100},
+      "buffer_agro_share": {"type": "float", "min": 0, "max": 1},
+      "buffer_slope_deg": {"type": "float", "min": 0, "max": 90},
+      "buffer_twi": {"type": "float"},
+      "buffer_soc_gkg": {"type": "float", "min": 0},
+      "buffer_clay_pct": {"type": "float", "min": 0, "max": 100}
+    }
+  },
+  "subbasin_year_panel": {
+    "path": "data/interim/subbasin_year_panel.csv", "keys": ["subbasin_id", "year"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "downstream_id": {"type": "string", "nonempty": true},
+      "region_id": {"type": "string", "nonempty": true},
+      "year": {"type": "int", "min": 1900, "max": 2100},
+      "area_km2": {"type": "float", "min": 0.0001},
+      "mean_slope_deg": {"type": "float", "min": 0, "max": 90},
+      "mean_twi": {"type": "float"},
+      "agro_cover_share": {"type": "float", "min": 0, "max": 1},
+      "up_agro_cover_share": {"type": "float", "min": 0, "max": 1, "nullable": true},
+      "contrib_agro_cover_share": {"type": "float", "min": 0, "max": 1},
+      "precip_mm": {"type": "float", "min": 0},
+      "pet_mm": {"type": "float", "min": 0},
+      "spei_12": {"type": "float"},
+      "aet_mm": {"type": "float", "min": 0},
+      "q_low_mm": {"type": "float", "min": 0},
+      "q_peak_mm": {"type": "float", "min": 0},
+      "tipping_flag": {"type": "int", "allowed": [0, 1]},
+      "adopt_year": {"type": "int", "nullable": true},
+      "gauged": {"type": "int", "allowed": [0, 1]},
+      "q_low_obs_mm": {"type": "float", "min": 0, "nullable": true},
+      "q_peak_obs_mm": {"type": "float", "min": 0, "nullable": true}
+    }
+  },
+  "calibration_profile": {
+    "path": "data/interim/calibration_profile.csv", "keys": ["tau", "gamma_buf"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "tau": {"type": "float", "min": 0, "max": 1},
+      "gamma_buf": {"type": "float", "min": 0, "max": 1},
+      "sse_log": {"type": "float", "min": 0},
+      "posterior_weight": {"type": "float", "min": 0, "max": 1}
+    }
+  },
+  "simulation_draws": {
+    "path": "data/interim/simulation_draws.csv", "keys": ["draw_id"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "draw_id": {"type": "int", "min": 1},
+      "tau": {"type": "float", "min": 0, "max": 1},
+      "gamma_buf": {"type": "float", "min": 0, "max": 1},
+      "kc_excess": {"type": "float", "min": 0},
+      "phi2": {"type": "float", "min": 0},
+      "basin_q_low_mm": {"type": "float", "min": 0},
+      "basin_q_peak_mm": {"type": "float", "min": 0}
+    }
+  },
+  "scenario_effects_regimes": {
+    "path": "data/interim/scenario_effects_regimes.csv", "keys": ["subbasin_id", "species_regime", "delta"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "species_regime": {"type": "string", "nonempty": true},
+      "delta": {"type": "float", "min": 0, "max": 1},
+      "cover_before": {"type": "float", "min": 0, "max": 1},
+      "cover_after": {"type": "float", "min": 0, "max": 1},
+      "cost_musd": {"type": "float", "min": 0},
+      "d_q_peak_exposure_pct": {"type": "float"},
+      "d_q_low_exposure_pct": {"type": "float"},
+      "d_q_peak_local_pct": {"type": "float"},
+      "d_q_low_local_pct": {"type": "float"},
+      "cropland_ha": {"type": "float", "min": 0},
+      "soc_gain_ktco2e": {"type": "float", "min": 0},
+      "bio_local_score": {"type": "float", "min": 0},
+      "eff_tau_ratio": {"type": "float", "min": 0.1, "max": 1.2}
+    }
+  },
+  "scenario_effects": {
+    "path": "data/interim/scenario_effects.csv", "keys": ["subbasin_id", "delta"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "delta": {"type": "float", "min": 0, "max": 1},
+      "cover_before": {"type": "float", "min": 0, "max": 1},
+      "cover_after": {"type": "float", "min": 0, "max": 1},
+      "cost_musd": {"type": "float", "min": 0},
+      "d_q_peak_exposure_pct": {"type": "float"},
+      "d_q_low_exposure_pct": {"type": "float"},
+      "d_q_peak_local_pct": {"type": "float"},
+      "d_q_low_local_pct": {"type": "float"},
+      "cropland_ha": {"type": "float", "min": 0}
+    }
+  },
+
+  "stata_estimates": {
+    "path": "data/interim/stata_estimates.csv", "keys": ["model_id", "outcome_var", "term_name", "lag_k"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "model_id": {"type": "string", "nonempty": true},
+      "outcome_var": {"type": "string", "nonempty": true},
+      "term_name": {"type": "string", "nonempty": true},
+      "lag_k": {"type": "int", "min": -10, "max": 20},
+      "estimate": {"type": "float"},
+      "std_error": {"type": "float", "min": 0, "nullable": true},
+      "ci_low": {"type": "float"},
+      "ci_high": {"type": "float"},
+      "n_obs": {"type": "int", "min": 1},
+      "n_clusters": {"type": "int", "min": 1}
+    }
+  },
+  "threshold_profile": {
+    "path": "data/interim/threshold_profile.csv", "keys": ["outcome_var", "tau"],
+    "columns": {
+      "outcome_var": {"type": "string", "nonempty": true},
+      "tau": {"type": "float", "min": 0, "max": 1},
+      "rss": {"type": "float", "min": 0},
+      "lr": {"type": "float", "min": -1e-6},
+      "n_obs": {"type": "int", "min": 1}
+    }
+  },
+  "panel_residuals": {
+    "path": "data/interim/panel_residuals.csv", "keys": ["hh_id", "year"],
+    "columns": {
+      "hh_id": {"type": "string", "nonempty": true},
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "year": {"type": "int"},
+      "ry": {"type": "float"},
+      "ra": {"type": "float"}
+    }
+  },
+
+  "posterior_tradeoffs": {
+    "path": "data/processed/posterior_tradeoffs.csv", "keys": ["subbasin_id", "delta"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "delta": {"type": "float", "min": 0, "max": 1},
+      "direct_estimate": {"type": "int", "allowed": [0, 1]},
+      "beta_mean": {"type": "float"},
+      "beta_sd": {"type": "float", "min": 0},
+      "beta_q05": {"type": "float"},
+      "beta_q95": {"type": "float"},
+      "p_beta_pos": {"type": "float", "min": 0, "max": 1},
+      "p_regime": {"type": "float", "min": 0, "max": 1}
+    }
+  },
+  "hierarchy_summary": {
+    "path": "data/processed/hierarchy_summary.csv", "keys": ["param"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "param": {"type": "string", "nonempty": true},
+      "mean": {"type": "float"},
+      "sd": {"type": "float", "min": 0},
+      "q05": {"type": "float"},
+      "q95": {"type": "float"},
+      "rhat": {"type": "float", "nullable": true}
+    }
+  },
+  "portfolio_solutions": {
+    "path": "data/processed/portfolio_solutions.csv", "keys": ["solution_id"],
+    "columns": {
+      "run_id": {"type": "string", "nonempty": true},
+      "solution_id": {"type": "string", "nonempty": true},
+      "strategy": {"type": "string", "nonempty": true},
+      "budget_musd": {"type": "float", "min": 0},
+      "lowflow_loss_cap_pct": {"type": "float", "min": 0, "nullable": true},
+      "cost_musd": {"type": "float", "min": 0},
+      "n_sites": {"type": "int", "min": 0},
+      "peak_reduction_pct": {"type": "float"},
+      "lowflow_change_pct": {"type": "float"},
+      "yield_gain_index": {"type": "float"},
+      "max_regime_prob": {"type": "float", "min": 0, "max": 1},
+      "pareto": {"type": "int", "allowed": [0, 1]},
+      "soc_gain_ktco2e": {"type": "float", "min": 0, "nullable": true},
+      "connectivity_index": {"type": "float", "min": 0, "nullable": true},
+      "species_policy": {"type": "string", "nullable": true},
+      "climate_robust": {"type": "int", "allowed": [0, 1], "nullable": true},
+      "solver": {"type": "string", "nullable": true}
+    }
+  },
+  "portfolio_selection": {
+    "path": "data/processed/portfolio_selection.csv", "keys": ["solution_id", "subbasin_id"],
+    "columns": {
+      "solution_id": {"type": "string", "nonempty": true},
+      "subbasin_id": {"type": "string", "nonempty": true},
+      "delta": {"type": "float", "min": 0, "max": 1},
+      "species_regime": {"type": "string", "nullable": true}
+    }
+  }
+}
