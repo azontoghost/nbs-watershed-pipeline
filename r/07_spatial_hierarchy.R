@@ -8,6 +8,7 @@ cfg <- get_config()
 set.seed(cfg$random_seed + 7)
 
 cat("Running Stage 07: Spatial & Hierarchical Bayes Modeling...\n")
+dir.create("data/processed", recursive = TRUE, showWarnings = FALSE)
 
 net <- read.csv("data/interim/network.csv", stringsAsFactors = FALSE)
 sim_draws <- read.csv("data/interim/simulation_draws.csv", stringsAsFactors = FALSE)
