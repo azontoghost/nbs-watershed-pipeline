@@ -144,7 +144,9 @@ python verify_recovery.py
 - **Citation File:** [`CITATION.cff`](CITATION.cff)
 - **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24972692](https://doi.org/10.5281/zenodo.24972692) (all versions: [10.5281/zenodo.24972691](https://doi.org/10.5281/zenodo.24972691))
 
-If you use this software or interactive explorer, please cite it as:
+If you use this software or interactive explorer, please cite the Zenodo archive:
+
+> Sarkodie, S. A. (2026). *Non-Linear Tipping Points, Delayed Causal Dynamics, and Climate-Robust Portfolios in Watershed Nature-Based Solutions* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24972692
 
 ```bibtex
 @software{sarkodie2026watershednbs,

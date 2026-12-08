@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Non-Linear Tipping Points, Delayed Causal Dynamics, and Climate-Robust Portfolios in Watershed Nature-Based Solutions"
-message: "If you use this software, multi-biome modeling framework, or interactive dashboard, please cite it using the metadata below."
+message: "If you use this software, multi-biome modeling framework, or interactive dashboard, please cite the Zenodo archive using the metadata below."
 type: software
 authors:
   - given-names: Samuel Asumadu
@@ -11,7 +11,7 @@ authors:
 repository-code: "https://github.com/azontoghost/nbs-watershed-pipeline"
 url: "https://azontoghost.github.io/nbs-watershed-pipeline/"
 license: MIT
-version: "1.0.0"
+version: "v1.0.0"
 date-released: "2026-12-08"
 doi: "10.5281/zenodo.24972692"
 identifiers:
@@ -30,14 +30,16 @@ keywords:
   - mixed-integer optimization
   - climate stress testing
 preferred-citation:
-  type: article
+  type: software
   authors:
     - given-names: Samuel Asumadu
       family-names: Sarkodie
       affiliation: Independent Researcher
-      email: asumadusarkodiesamuel@yahoo.com
       orcid: "https://orcid.org/0000-0001-5035-5983"
   title: "Non-Linear Tipping Points, Delayed Causal Dynamics, and Climate-Robust Portfolios in Watershed Nature-Based Solutions"
+  version: "v1.0.0"
   year: 2026
-  journal: "Nature Sustainability (Submitted)"
-  url: "https://github.com/azontoghost/nbs-watershed-pipeline"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.24972692"
+  url: "https://doi.org/10.5281/zenodo.24972692"
