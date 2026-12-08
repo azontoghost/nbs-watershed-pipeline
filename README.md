@@ -1,6 +1,7 @@
 # Watershed & Riparian Agroforestry Buffering (NbS Polyglot Pipeline)
 
 [![Deploy Interactive Explorer](https://github.com/azontoghost/nbs-watershed-pipeline/actions/workflows/deploy-pages.yml/badge.svg)](https://azontoghost.github.io/nbs-watershed-pipeline/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24972692.svg)](https://doi.org/10.5281/zenodo.24972692)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **Live Interactive Explorer:** **[Launch the Multi-Basin NbS Policy Dashboard](https://azontoghost.github.io/nbs-watershed-pipeline/)** *(automatically deployed from `main` via GitHub Actions Pages across Nzoia, Upper Tana, Esla-Duero, Upper Magdalena, and the Synthetic Benchmark)*.
@@ -141,15 +142,18 @@ python verify_recovery.py
 - **Email:** [asumadusarkodiesamuel@yahoo.com](mailto:asumadusarkodiesamuel@yahoo.com)
 - **ORCID:** [https://orcid.org/0000-0001-5035-5983](https://orcid.org/0000-0001-5035-5983)
 - **Citation File:** [`CITATION.cff`](CITATION.cff)
+- **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24972692](https://doi.org/10.5281/zenodo.24972692) (all versions: [10.5281/zenodo.24972691](https://doi.org/10.5281/zenodo.24972691))
 
 If you use this software or interactive explorer, please cite it as:
 
 ```bibtex
-@article{sarkodie2026watershednbs,
+@software{sarkodie2026watershednbs,
   author  = {Sarkodie, Samuel Asumadu},
   title   = {Non-Linear Tipping Points, Delayed Causal Dynamics, and Climate-Robust Portfolios in Watershed Nature-Based Solutions},
   year    = {2026},
-  note    = {Software and interactive explorer archived at https://github.com/azontoghost/nbs-watershed-pipeline},
-  url     = {https://azontoghost.github.io/nbs-watershed-pipeline/}
+  version = {v1.0.0},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.24972692},
+  url     = {https://doi.org/10.5281/zenodo.24972692}
 }
 ```

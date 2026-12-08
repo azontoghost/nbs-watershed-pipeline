@@ -12,7 +12,15 @@ repository-code: "https://github.com/azontoghost/nbs-watershed-pipeline"
 url: "https://azontoghost.github.io/nbs-watershed-pipeline/"
 license: MIT
 version: "1.0.0"
-date-released: "2026-12-01"
+date-released: "2026-12-08"
+doi: "10.5281/zenodo.24972692"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24972692"
+    description: "Zenodo archival snapshot for release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24972691"
+    description: "Zenodo concept DOI representing all software versions"
 keywords:
   - nature-based solutions
   - watershed hydrology
