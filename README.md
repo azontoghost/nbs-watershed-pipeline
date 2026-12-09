@@ -4,7 +4,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24972692.svg)](https://doi.org/10.5281/zenodo.24972692)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Live Interactive Explorer:** **[Launch the Multi-Basin NbS Policy Dashboard](https://azontoghost.github.io/nbs-watershed-pipeline/)** *(automatically deployed from `main` via GitHub Actions Pages across Nzoia, Upper Tana, Esla-Duero, Upper Magdalena, and the Synthetic Benchmark)*.
+> **Live Interactive Explorer:** **[Launch the Multi-Basin NbS Policy Dashboard](https://azontoghost.github.io/nbs-watershed-pipeline/)**.
 
 A complete, reproducible research pipeline combining **Python**, **Stata**, and **R** to resolve three central bottlenecks in watershed Nature-based Solutions (NbS):
 1. **Unmodeled spatio-temporal trade-offs** (wet-season flood attenuation vs. dry-season low-flow deficits).
