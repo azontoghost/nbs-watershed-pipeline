@@ -2,7 +2,7 @@
 
 [![Deploy Interactive Explorer](https://github.com/azontoghost/nbs-watershed-pipeline/actions/workflows/deploy-pages.yml/badge.svg)](https://azontoghost.github.io/nbs-watershed-pipeline/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24972692.svg)](https://doi.org/10.5281/zenodo.24972692)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 
 > **Live Interactive Explorer:** **[Launch the Multi-Basin NbS Policy Dashboard](https://azontoghost.github.io/nbs-watershed-pipeline/)**.
 

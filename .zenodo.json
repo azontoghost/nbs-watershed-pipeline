@@ -2,7 +2,7 @@
   "title": "Non-Linear Tipping Points, Delayed Causal Dynamics, and Climate-Robust Portfolios in Watershed Nature-Based Solutions",
   "upload_type": "software",
   "description": "Reproducible polyglot modeling framework uniting monthly catchment hydrology and canopy-tipping simulation (Python), causal distributed-lag and threshold panel econometrics (Stata 17 / Python fallback), three-chain Bayesian hierarchical shrinkage (R), IPCC AR6 / HighResMIP CMIP6 climate stress testing, and exact mixed-integer linear programming (MILP) across four contrasting catchments spanning three continents.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "creators": [
     {
       "name": "Sarkodie, Samuel Asumadu",
