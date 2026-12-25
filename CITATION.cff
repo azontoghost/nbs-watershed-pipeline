@@ -10,7 +10,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-5035-5983"
 repository-code: "https://github.com/azontoghost/nbs-watershed-pipeline"
 url: "https://azontoghost.github.io/nbs-watershed-pipeline/"
-license: MIT
+license: AGPL-3.0-or-later
 version: "v1.0.0"
 date-released: "2026-12-08"
 doi: "10.5281/zenodo.24972692"
