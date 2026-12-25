@@ -274,7 +274,7 @@ def generate_interactive_dashboard(output_html: Path, from_summary: bool = False
   <div class="brief" id="policy-brief"></div>
 </div>
 <footer style="margin-top:18px; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; font-size:11.5px; color:var(--muted);">
-  <span><strong>Author:</strong> Samuel Asumadu Sarkodie (Independent Researcher) · <a href="mailto:asumadusarkodiesamuel@yahoo.com" style="color:var(--blue); text-decoration:none;">asumadusarkodiesamuel@yahoo.com</a> · <a href="https://orcid.org/0000-0001-5035-5983" target="_blank" rel="noopener" style="color:var(--blue); text-decoration:none;">ORCID 0000-0001-5035-5983</a></span>
+  <span><strong>Author:</strong> Samuel Asumadu Sarkodie (El99Link Research and Technologies LTD, Kumasi, Ghana) · <a href="mailto:asumadusarkodiesamuel@yahoo.com" style="color:var(--blue); text-decoration:none;">asumadusarkodiesamuel@yahoo.com</a> · <a href="https://orcid.org/0000-0001-5035-5983" target="_blank" rel="noopener" style="color:var(--blue); text-decoration:none;">ORCID 0000-0001-5035-5983</a></span>
   <span>Reproducible Polyglot Pipeline · <a href="https://github.com/azontoghost/nbs-watershed-pipeline" target="_blank" rel="noopener" style="color:var(--blue); text-decoration:none;">GitHub Source</a></span>
 </footer>
 

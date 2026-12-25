@@ -138,7 +138,7 @@ python verify_recovery.py
 ## Author & Citation
 
 - **Author:** Samuel Asumadu Sarkodie (Corresponding Author)
-- **Affiliation:** Independent Researcher
+- **Affiliation:** El99Link Research and Technologies LTD, Kumasi, Ghana
 - **Email:** [asumadusarkodiesamuel@yahoo.com](mailto:asumadusarkodiesamuel@yahoo.com)
 - **ORCID:** [https://orcid.org/0000-0001-5035-5983](https://orcid.org/0000-0001-5035-5983)
 - **Citation File:** [`CITATION.cff`](CITATION.cff)

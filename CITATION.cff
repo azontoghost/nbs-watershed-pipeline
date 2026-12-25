@@ -5,7 +5,7 @@ type: software
 authors:
   - given-names: Samuel Asumadu
     family-names: Sarkodie
-    affiliation: Independent Researcher
+    affiliation: El99Link Research and Technologies LTD, Kumasi, Ghana
     email: asumadusarkodiesamuel@yahoo.com
     orcid: "https://orcid.org/0000-0001-5035-5983"
 repository-code: "https://github.com/azontoghost/nbs-watershed-pipeline"
@@ -34,7 +34,7 @@ preferred-citation:
   authors:
     - given-names: Samuel Asumadu
       family-names: Sarkodie
-      affiliation: Independent Researcher
+      affiliation: El99Link Research and Technologies LTD, Kumasi, Ghana
       orcid: "https://orcid.org/0000-0001-5035-5983"
   title: "Non-Linear Tipping Points, Delayed Causal Dynamics, and Climate-Robust Portfolios in Watershed Nature-Based Solutions"
   version: "v1.0.0"
